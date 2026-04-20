@@ -1,0 +1,93 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div style="max-width: 800px; margin: 0 auto;" class="animate-fade">
+    <div style="text-align: center; margin-bottom: 4rem;">
+        <span class="hero-badge">Bio-Module Beta</span>
+        <h1 style="font-size: 3.5rem;">Canine <span class="text-gradient">Neural Scan</span></h1>
+        <p style="color: var(--text-muted);">Industrial-grade recognition for standard and working breeds</p>
+    </div>
+
+    <div class="glass-panel" style="padding: 3rem;">
+        <form method="POST" enctype="multipart/form-data">
+            <div class="upload-zone" id="drop-zone" onclick="document.getElementById('file-input').click()" style="background: rgba(255,255,255,0.02); border: 2px dashed var(--glass-border); padding: 5rem;">
+                <input type="file" name="file" id="file-input" hidden accept="image/*" multiple onchange="handleFile(this.files[0])">
+                <div id="upload-content">
+                    <i class="fas fa-paw fa-4x" style="color: var(--accent-secondary); margin-bottom: 2rem; opacity: 0.8;"></i>
+                    <h3 style="margin-bottom: 1rem;">Neural Specimen Capture</h3>
+                    <p style="color: var(--text-muted);">Drag & drop biological samples or click to browse</p>
+                </div>
+                <div id="preview-container" style="display: none;">
+                    <img id="image-preview" style="max-width: 100%; max-height: 400px; border-radius: 12px; margin-bottom: 1.5rem; border: 1px solid var(--glass-border);">
+                    <p id="filename-display" style="color: var(--accent-secondary); font-weight: 600;"></p>
+                </div>
+            </div>
+
+            <!-- Feature #14: Sensitivity Threshold -->
+            <div style="margin-top: 3rem; background: rgba(255,255,255,0.03); padding: 2rem; border-radius: 20px; border: 1px solid var(--glass-border);">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+                    <label class="stat-label">Neural Sensitivity Threshold</label>
+                    <span id="conf-val" class="hero-badge" style="background: var(--grad-linear);">0%</span>
+                </div>
+                <input type="range" name="min_confidence" min="0" max="95" value="0" style="width: 100%;" oninput="document.getElementById('conf-val').innerText = this.value + '%'">
+                <p style="font-size: 0.75rem; color: var(--text-muted); margin-top: 1rem;">Discard scans with a confidence interval lower than the selected value.</p>
+            </div>
+
+            <div style="margin-top: 2rem; display: flex; gap: 1rem;">
+                <button type="button" id="start-webcam" class="glass-panel" style="flex-grow: 1; padding: 1rem; border-radius: 12px; cursor: pointer; color: white; display: flex; align-items: center; justify-content: center; gap: 0.5rem; border: 1px solid var(--glass-border);">
+                    <i class="fas fa-camera"></i> Live-Cam
+                </button>
+                <button type="submit" class="btn-premium" style="flex-grow: 2; padding: 1.2rem; font-size: 1.1rem; background: var(--grad-linear);">
+                    <i class="fas fa-bolt" style="margin-right: 0.5rem;"></i> EXECUTE SCAN
+                </button>
+            </div>
+            
+            <div id="webcam-container" style="display: none; margin-top: 2rem; position: relative; border-radius: 20px; overflow: hidden; border: 2px solid var(--accent-secondary);">
+                <video id="webcam-video" autoplay playsinline style="width: 100%; height: auto; transform: scaleX(-1);"></video>
+                <canvas id="webcam-canvas" style="display: none;"></canvas>
+                <button type="button" id="capture-photo" class="btn-premium" style="position: absolute; bottom: 1rem; left: 50%; transform: translateX(-50%); white-space: nowrap; background: linear-gradient(135deg, #a855f7 0%, #d946ef 100%);">
+                    Capture Frame
+                </button>
+            </div>
+        </form>
+
+        {% if error %}
+        <div style="margin-top: 2rem; padding: 1rem; background: rgba(239, 68, 68, 0.1); border: 1px solid rgba(239, 68, 68, 0.2); border-radius: 12px; color: #ef4444; text-align: center;">
+            <i class="fas fa-exclamation-circle" style="margin-right: 0.5rem;"></i>
+            {{ error }}
+        </div>
+        {% endif %}
+    </div>
+</div>
+
+<script>
+    function handleFile(file) {
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (e) => {
+            document.getElementById('image-preview').src = e.target.result;
+            document.getElementById('upload-content').style.display = 'none';
+            document.getElementById('preview-container').style.display = 'block';
+            document.getElementById('filename-display').textContent = file.name;
+        };
+        reader.readAsDataURL(file);
+    }
+
+    const dropZone = document.getElementById('drop-zone');
+    ['dragenter', 'dragover', 'dragleave', 'drop'].forEach(eventName => {
+        dropZone.addEventListener(eventName, preventDefaults, false);
+    });
+
+    function preventDefaults(e) {
+        e.preventDefault();
+        e.stopPropagation();
+    }
+
+    dropZone.addEventListener('drop', (e) => {
+        const dt = e.dataTransfer;
+        const files = dt.files;
+        handleFile(files[0]);
+        document.getElementById('file-input').files = files;
+    });
+</script>
+{% endblock %}

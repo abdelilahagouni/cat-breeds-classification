@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+env/
+venv/
+ENV/
+
+# Databases
+instance/
+app/pet_ai.db
+app/app.db
+pet_ai.db
+
+# User Uploads
+app/uploads/*
+!app/uploads/.gitkeep
+uploads/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDEs
+.vscode/
+.idea/
+
+# Environment
+.env
+
+# Large Files (should be handled by Git LFS)
+# app/*.pt

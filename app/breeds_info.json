@@ -1,0 +1,86 @@
+{
+    "Abyssinian": {
+        "origin": "Ethiopia",
+        "lifespan": "12-15 years",
+        "description": "Intelligent, active, and highly curious.",
+        "care_tips": "Needs lots of mental stimulation and vertical space to climb.",
+        "health_issues": "Gingivitis and renal issues."
+    },
+    "Bengal": {
+        "origin": "USA",
+        "lifespan": "12-16 years",
+        "description": "Energetic, playful, and water-loving.",
+        "care_tips": "Provide puzzle toys and plenty of play sessions.",
+        "health_issues": "Hypertrophic Cardiomyopathy (HCM)."
+    },
+    "Sphynx": {
+        "origin": "Canada",
+        "lifespan": "8-14 years",
+        "description": "Affectionate, extroverted, and hairless.",
+        "care_tips": "Requires regular bathing to remove oils from the skin.",
+        "health_issues": "Skin conditions and sensitivity to cold."
+    },
+    "Beagle": {
+        "origin": "UK",
+        "lifespan": "12-15 years",
+        "description": "Merry, friendly, and scent-driven.",
+        "care_tips": "Strict diet control is needed as they are prone to obesity.",
+        "health_issues": "Epilepsy and ear infections."
+    },
+    "German Shepherd": {
+        "origin": "Germany",
+        "lifespan": "9-13 years",
+        "description": "Confident, courageous, and smart.",
+        "care_tips": "Requires regular intense exercise and obedience training.",
+        "health_issues": "Hip and elbow dysplasia."
+    },
+    "Siamese": {
+        "origin": "Thailand",
+        "lifespan": "12-15 years",
+        "description": "Highly social, talkative, and elegant.",
+        "care_tips": "Needs companionship and interactive play to prevent boredom.",
+        "health_issues": "Dental issues and progressive retinal atrophy."
+    },
+    "Persian": {
+        "origin": "Iran",
+        "lifespan": "12-17 years",
+        "description": "Quiet, gentle, and long-haired luxury breed.",
+        "care_tips": "Daily brushing is mandatory and frequent eye cleaning.",
+        "health_issues": "Polycystic kidney disease (PKD) and breathing issues."
+    },
+    "Maine Coon": {
+        "origin": "USA",
+        "lifespan": "12-15 years",
+        "description": "Gentle giant, hardy, and highly intelligent.",
+        "care_tips": "Thick coat needs weekly grooming; loves large toys.",
+        "health_issues": "Hypertrophic cardiomyopathy and hip dysplasia."
+    },
+    "Bulldog": {
+        "origin": "UK",
+        "lifespan": "8-10 years",
+        "description": "Docile, willful, and deeply courageous.",
+        "care_tips": "Short walks only; avoid high heat situations.",
+        "health_issues": "Brachycephalic syndrome and skin fold dermatitis."
+    },
+    "Poodle": {
+        "origin": "France/Germany",
+        "lifespan": "12-15 years",
+        "description": "Highly intelligent, active, and hypoallergenic.",
+        "care_tips": "Professional grooming every 6 weeks is recommended.",
+        "health_issues": "Hip dysplasia and von Willebrand's disease."
+    },
+    "Golden Retriever": {
+        "origin": "Scotland",
+        "lifespan": "10-12 years",
+        "description": "Devoted, friendly, and naturally athletic.",
+        "care_tips": "High energy needs; needs daily long runs and swimming.",
+        "health_issues": "Cancer and hip/elbow dysplasia."
+    },
+    "Default": {
+        "origin": "Global",
+        "lifespan": "10-15 years",
+        "description": "A wonderful domestic companion with unique personality traits.",
+        "care_tips": "Regular veterinary checkups and balanced nutrition.",
+        "health_issues": "Maintain standard vaccination schedule."
+    }
+}

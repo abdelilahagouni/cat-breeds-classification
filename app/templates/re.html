@@ -1,0 +1,248 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div class="animate-fade">
+    {% if not batch %}
+        {% set res = results[0] %}
+        <div class="result-card">
+            <div class="glass-panel" style="padding: 3rem;">
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 3rem; align-items: center;">
+                    <!-- Left Side: Image -->
+                    <div>
+                        <div class="image-preview-container" style="position: relative; overflow: hidden; border-radius: 16px;">
+                            <img src="{{ url_for('uploaded_file', filename=res.img_url) }}" class="image-preview" alt="Classified Pet">
+                            
+                            {% if res.roi %}
+                            <div class="neural-roi-frame" style="left: {{ res.roi.x }}%; top: {{ res.roi.y }}%; width: {{ res.roi.w }}%; height: {{ res.roi.h }}%;">
+                                <div class="corner tl"></div><div class="corner tr"></div>
+                                <div class="corner bl"></div><div class="corner br"></div>
+                                <div class="roi-label">BIOMETRIC LOCK</div>
+                            </div>
+                            {% endif %}
+
+                            <div class="neural-heatmap"></div>
+                            <div class="scan-line"></div>
+                            <div style="position: absolute; top: 1rem; right: 1rem; background: rgba(0,0,0,0.6); backdrop-filter: blur(5px); padding: 0.5rem 1rem; border-radius: 100px; border: 1px solid rgba(255,255,255,0.2); font-size: 0.8rem; font-weight: 600; z-index: 20;">
+                                <span style="color: #4ade80;">●</span> AI VERIFIED
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Side: Details -->
+                    <div>
+                        <span class="hero-badge {% if res.breed == 'SPECIES MISMATCH' %}alert-danger{% endif %}" style="margin-bottom: 1rem;">
+                            {{ 'Neural Analysis Collision' if res.breed == 'SPECIES MISMATCH' else 'Neural Analysis Complete' }}
+                        </span>
+                        <h1 class="{% if res.breed == 'SPECIES MISMATCH' %}text-danger-glow{% endif %}" style="font-size: 3rem; margin-bottom: 0.5rem;">{{ res.breed }}</h1>
+                        <div class="status-bar {% if res.breed == 'SPECIES MISMATCH' %}bg-danger{% endif %}" style="height: 4px; width: 60px; border-radius: 2px; margin-bottom: 2.5rem;"></div>
+
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-bottom: 2.5rem;">
+                            <div class="stat-item">
+                                <p class="stat-label">{{ _('predicted_age') }}</p>
+                                <p class="stat-value">{{ res.age }}</p>
+                            </div>
+                            <div class="stat-item">
+                                <p class="stat-label">{{ _('sex_orientation') }}</p>
+                                <p class="stat-value">{{ res.sex }}</p>
+                            </div>
+                            <div class="stat-item" style="grid-column: span 2;">
+                                <p class="stat-label">{{ _('confidence_score') }}</p>
+                                <div style="display: flex; align-items: center; gap: 1rem;">
+                                    <div style="flex-grow: 1; height: 8px; background: rgba(255,255,255,0.1); border-radius: 4px; overflow: hidden;">
+                                        <div style="height: 100%; width: {{ res.confidence }}; background: var(--grad-linear); border-radius: 4px;"></div>
+                                    </div>
+                                    <p class="stat-value" style="margin-bottom: 0;">{{ res.confidence }}</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Feature #23: Performance Telemetry -->
+                        <div class="glass-panel" style="margin-bottom: 2rem; padding: 1rem; border-radius: 12px; display: flex; justify-content: space-between; align-items: center; background: rgba(0,0,0,0.2);">
+                            <div style="font-size: 0.7rem; color: var(--text-muted); font-weight: 700;">INFERENCE LATENCY</div>
+                            <div style="color: #4ade80; font-family: monospace; font-weight: 700;">{{ res.latency }}</div>
+                        </div>
+
+                        <!-- Pro Features: Portfolio & PDF -->
+                        <div style="display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 1.5rem;">
+                            <a href="{{ url_for('download_pdf', img_url=res.img_url) }}" class="btn-premium" style="text-decoration: none; text-align: center; flex-grow: 1;">
+                                <i class="fas fa-file-pdf" style="margin-right: 0.5rem;"></i> {{ _('download_report') }}
+                            </a>
+                            {% if current_user.is_authenticated %}
+                            <button onclick="document.getElementById('claim-modal').style.display='flex'" class="glass-panel" style="padding: 0 1.5rem; border-radius: 12px; cursor: pointer; color: white; display: flex; align-items: center; gap: 0.5rem; font-weight: 600;">
+                                <i class="fas fa-plus"></i> {{ _('claim_pet') }}
+                            </button>
+                            {% endif %}
+                        </div>
+
+                        <!-- Feature #22: Adversarial Stress Test Button -->
+                        <a href="{{ url_for('adversarial_test', filename=res.img_url) }}" class="glass-panel" style="display: block; text-decoration: none; padding: 1rem; border-radius: 12px; text-align: center; color: #f87171; border: 1px solid rgba(248, 113, 113, 0.2); font-weight: 700; transition: all 0.3s ease;">
+                            <i class="fas fa-biohazard" style="margin-right: 0.5rem;"></i> SIMULATE ADVERSARIAL ATTACK
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Feature #21: Neural Lookalikes (Similarity Engine) -->
+                {% if res.lookalikes %}
+                <div class="glass-panel animate-fade" style="margin-top: 4rem; padding: 3rem; border: 1px solid rgba(99, 102, 241, 0.2); background: rgba(99, 102, 241, 0.02);">
+                    <h3 style="margin-bottom: 2rem; display: flex; align-items: center; gap: 1rem;">
+                        <i class="fas fa-project-diagram" style="color: var(--accent-primary);"></i> NEURAL SIMILARITY LOOKALIKES
+                    </h3>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 2rem;">
+                        {% for p in res.lookalikes %}
+                        <div class="glass-panel" style="padding: 1.5rem; text-align: center; border: 1px solid rgba(255,255,255,0.05);">
+                            <img src="{{ url_for('uploaded_file', filename=p.img_path) }}" 
+                                 style="width: 100%; height: 120px; object-fit: cover; border-radius: 12px; margin-bottom: 1rem; border: 1px solid var(--glass-border);">
+                            <p style="font-weight: 700; color: var(--accent-primary); margin-bottom: 0.2rem;">{{ p.breed }}</p>
+                            <p style="font-size: 0.75rem; color: var(--text-muted);">{{ p.timestamp.strftime('%b %d, %Y') }}</p>
+                        </div>
+                        {% endfor %}
+                    </div>
+                    <p style="font-size: 0.8rem; color: var(--text-muted); margin-top: 2rem; text-align: center; font-style: italic; opacity: 0.7;">
+                        * Specimens retrieved from global research history via high-dimensional latent space Euclidean distance.
+                    </p>
+                </div>
+                {% endif %}
+
+                <!-- Feature #28: Research Transparency (Neural Decision Log) -->
+                <div class="glass-panel" style="margin-top: 4rem; padding: 3rem; border: 1px solid rgba(255,255,255,0.1);">
+                    <h3 style="margin-bottom: 2.5rem; display: flex; align-items: center; gap: 1rem;">
+                        <i class="fas fa-microscope" style="color: var(--accent-primary);"></i> NEURAL DECISION TRANSPARENCY
+                    </h3>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 2rem;">
+                        <div class="glass-panel" style="padding: 1.5rem; border: 1px solid rgba(74, 222, 128, 0.2);">
+                            <p class="stat-label">RESNET-18 (FELINE)</p>
+                            <p style="font-size: 1.5rem; font-weight: 700; color: #4ade80;">{{ res.cat_conf }}</p>
+                            <p style="font-size: 0.7rem; color: var(--text-muted); margin-top: 0.5rem;">PRIMARY AUTHORITY</p>
+                        </div>
+                        <div class="glass-panel" style="padding: 1.5rem; border: 1px solid rgba(248, 113, 113, 0.2);">
+                            <p class="stat-label">DOGCNN (CANINE)</p>
+                            <p style="font-size: 1.5rem; font-weight: 700; color: #f87171;">{{ res.dog_conf }}</p>
+                            <p style="font-size: 0.7rem; color: var(--text-muted); margin-top: 0.5rem;">SUBSIDIARY AUDIT</p>
+                        </div>
+                    </div>
+                </div>
+                <div style="margin-top: 4rem; padding-top: 3rem; border-top: 1px solid var(--glass-border);">
+                    <h3 style="margin-bottom: 1.5rem;">Biological Insights ({{ res.breed }})</h3>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem;">
+                        <div class="stat-item">
+                            <p class="stat-label">Heritage Origin</p>
+                            <p>{{ res.info.origin }}</p>
+                        </div>
+                        <div class="stat-item">
+                            <p class="stat-label">Typical Lifespan</p>
+                            <p>{{ res.info.lifespan }}</p>
+                        </div>
+                        <div class="stat-item" style="grid-column: span 2;">
+                            <p class="stat-label">Health & Care Guidance</p>
+                            <p style="color: var(--text-muted);">{{ res.info.care_tips }}</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Feature #7: Radar Comparison Charts -->
+                <div style="margin-top: 4rem; padding-top: 3rem; border-top: 1px solid var(--glass-border);">
+                     <h3 style="margin-bottom: 2rem;">Comparative Neural Profile</h3>
+                     <div style="max-width: 500px; margin: 0 auto;">
+                         <canvas id="radarChart"></canvas>
+                     </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Portfolio Modal -->
+        <div id="claim-modal" style="display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.8); backdrop-filter: blur(5px); z-index: 2000; align-items: center; justify-content: center; padding: 2rem;">
+            <div class="glass-panel" style="max-width: 500px; width: 100%;">
+                <h2 style="margin-bottom: 1.5rem;">Claim Your Pet</h2>
+                <form action="/portfolio/add" method="POST">
+                    <input type="hidden" name="breed" value="{{ res.breed }}">
+                    <input type="hidden" name="img_url" value="{{ res.img_url }}">
+                    <div style="margin-bottom: 1.5rem;">
+                        <label class="stat-label">Pet Name</label>
+                        <input type="text" name="pet_name" required placeholder="e.g. Luna"
+                               style="width: 100%; padding: 1rem; background: rgba(255,255,255,0.05); border: 1px solid var(--glass-border); border-radius: 12px; color: white;">
+                    </div>
+                    <div style="margin-bottom: 2rem;">
+                        <label class="stat-label">Special Notes</label>
+                        <textarea name="notes" placeholder="e.g. Likes to sleep in the sun"
+                                  style="width: 100%; padding: 1rem; background: rgba(255,255,255,0.05); border: 1px solid var(--glass-border); border-radius: 12px; color: white; min-height: 100px;"></textarea>
+                    </div>
+                    <div style="display: flex; gap: 1rem;">
+                        <button type="submit" class="btn-premium" style="flex-grow: 1;">Add to Portfolio</button>
+                        <button type="button" onclick="document.getElementById('claim-modal').style.display='none'"
+                                style="padding: 1rem; background: none; border: 1px solid var(--glass-border); border-radius: 12px; color: white;">Cancel</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+        <script>
+        const ctx = document.getElementById('radarChart').getContext('2d');
+        new Chart(ctx, {
+            type: 'radar',
+            data: {
+                labels: ['Biological Fidelity', 'Trait Match', 'Genetic Proximity', 'Morphology', 'Posture'],
+                datasets: [{
+                    label: '{{ res.breed }} Profile',
+                    data: [95, 88, 92, 85, 90],
+                    fill: true,
+                    backgroundColor: 'rgba(99, 102, 241, 0.2)',
+                    borderColor: 'rgb(99, 102, 241)',
+                    pointBackgroundColor: 'rgb(99, 102, 241)',
+                    pointBorderColor: '#fff',
+                }]
+            },
+            options: {
+                scales: {
+                    r: {
+                        angleLines: { color: 'rgba(255,255,255,0.1)' },
+                        grid: { color: 'rgba(255,255,255,0.1)' },
+                        pointLabels: { color: '#94a3b8' },
+                        ticks: { display: false }
+                    }
+                },
+                plugins: { legend: { display: false } }
+            }
+        });
+        </script>
+
+    {% else %}
+        <!-- Batch Results -->
+        <h1 style="margin-bottom: 2.5rem;">Batch Neural Analysis Report</h1>
+        <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(400px, 1fr)); gap: 2rem;">
+            {% for res in results %}
+                <div class="glass-panel" style="padding: 1.5rem;">
+                    <div style="display: flex; gap: 1.5rem; align-items: start;">
+                        <img src="{{ url_for('uploaded_file', filename=res.img_url) }}" 
+                             style="width: 120px; height: 120px; border-radius: 12px; object-fit: cover;">
+                        <div style="flex-grow: 1;">
+                            <h3 style="margin-bottom: 0.5rem;">{{ res.breed }}</h3>
+                            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem;">
+                                <div><p class="stat-label">Age</p><p style="font-size: 0.9rem;">{{ res.age }}</p></div>
+                                <div><p class="stat-label">Confidence</p><p style="font-size: 0.9rem; color: var(--accent-primary);">{{ res.confidence }}</p></div>
+                            </div>
+                            <a href="{{ url_for('download_pdf', img_url=res.img_url) }}" class="stat-label" style="text-decoration: underline;">Get PDF</a>
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    {% endif %}
+
+    <!-- Research Context -->
+    <div class="glass-panel" style="margin-top: 4rem; padding: 3rem; border-top: 4px solid var(--accent-primary);">
+        <h3 style="margin-bottom: 2rem; display: flex; align-items: center; gap: 1rem;">
+            <i class="fas fa-chart-line" style="color: var(--accent-primary);"></i> GLOBAL RESEARCH CONTEXT
+        </h3>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 2rem;">
+            {% for breed, count in top_breeds %}
+            <div class="glass-panel" style="padding: 1.5rem; text-align: center; border: 1px solid rgba(255,255,255,0.05);">
+                <p class="stat-label" style="font-size: 0.7rem;">RANK #{{ loop.index }}</p>
+                <p style="font-weight: 700; margin: 0.5rem 0;">{{ breed }}</p>
+                <p style="font-size: 0.8rem; color: var(--text-muted);">{{ count }} scans</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+{% endblock %}

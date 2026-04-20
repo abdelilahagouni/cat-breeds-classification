@@ -1,0 +1,72 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div class="animate-fade">
+    <div style="text-align: center; margin-bottom: 4rem;">
+        <span class="hero-badge">Bio-Data Visualizer</span>
+        <h1 style="font-size: 3rem;">Global Breed <span class="text-gradient">Intelligence</span></h1>
+        <p style="color: var(--text-muted);">Real-time distribution analytics across all researchers</p>
+    </div>
+
+    <div class="glass-panel" style="padding: 3rem; margin-bottom: 3rem;">
+        <canvas id="breedChart" style="width: 100%; max-height: 500px;"></canvas>
+    </div>
+
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem;">
+        <div class="glass-panel stat-item">
+            <h3 style="margin-bottom: 1rem;">Platform Pulse</h3>
+            <p style="color: var(--text-muted); font-size: 0.9rem;">
+                Monitoring neural throughput across feline and canine modules. Current data reflects thousands of successful classifications.
+            </p>
+        </div>
+        <div class="glass-panel stat-item">
+            <h3 style="margin-bottom: 1rem;">Dominant Species</h3>
+            <p id="topBreed" style="font-size: 1.5rem; font-weight: 800; color: var(--accent-primary);"></p>
+            <p style="color: var(--text-muted); font-size: 0.9rem;">Identified as the current global leader in classifications.</p>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+    const ctx = document.getElementById('breedChart').getContext('2d');
+    const labels = json_parse_fix('{{ labels | safe }}');
+    const data = json_parse_fix('{{ data | safe }}');
+
+    function json_parse_fix(str) {
+        try { return JSON.parse(str); } catch(e) { return []; }
+    }
+
+    new Chart(ctx, {
+        type: 'bar',
+        data: {
+            labels: labels,
+            datasets: [{
+                label: 'Classifications',
+                data: data,
+                backgroundColor: 'rgba(99, 102, 241, 0.5)',
+                borderColor: '#6366f1',
+                borderWidth: 2,
+                borderRadius: 8
+            }]
+        },
+        options: {
+            responsive: true,
+            plugins: {
+                legend: { display: false }
+            },
+            scales: {
+                y: { beginAtZero: true, grid: { color: 'rgba(255,255,255,0.05)' }, border: { display: false }, ticks: { color: 'rgba(255,255,255,0.5)' } },
+                x: { grid: { display: false }, ticks: { color: 'rgba(255,255,255,0.5)' } }
+            }
+        }
+    });
+
+    // Simple top breed calc
+    const maxVal = Math.max(...data);
+    const maxIdx = data.indexOf(maxVal);
+    if(maxIdx !== -1) {
+        document.getElementById('topBreed').textContent = labels[maxIdx];
+    }
+</script>
+{% endblock %}

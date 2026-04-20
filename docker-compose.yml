@@ -1,0 +1,40 @@
+version: '3.8'
+
+services:
+  db:
+    image: postgres:15-alpine
+    container_name: pet_ai_db
+    restart: always
+    environment:
+      POSTGRES_USER: pet_researcher
+      POSTGRES_PASSWORD: secure_pet_pass_2026
+      POSTGRES_DB: pet_ai
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U pet_researcher -d pet_ai"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  app:
+    build: .
+    container_name: pet_ai_app
+    restart: always
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql://pet_researcher:secure_pet_pass_2026@db:5432/pet_ai
+      FLASK_APP: app/app.py
+      FLASK_ENV: production
+      SECRET_KEY: pet-ai-enterprise-secret-2026
+    ports:
+      - "5000:5000"
+    volumes:
+      - ./app/uploads:/app/app/uploads
+
+volumes:
+  postgres_data:

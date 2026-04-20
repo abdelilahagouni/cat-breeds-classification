@@ -1,0 +1,92 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div class="hero-section animate-fade">
+    <div style="margin-bottom: 2rem;">
+        <span class="hero-badge" style="letter-spacing: 2px;">NEURAL ARCHITECTURE V1.0.0-PRO</span>
+    </div>
+    <h1 class="hero-title">Pet AI <br><span class="text-gradient">Research Platform</span></h1>
+    <p style="max-width: 700px; margin: 0 auto 4rem; color: var(--text-muted); font-size: 1.2rem; line-height: 1.8;">
+        An enterprise-grade computer vision ecosystem for biological pet classification. 
+        Leveraging high-fidelity residual neural networks to decode feline and canine heritage.
+    </p>
+
+    <!-- Global Telemetry Row (Feature #15) -->
+    <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; max-width: 900px; margin: 0 auto 5rem;">
+        <div class="glass-panel" style="padding: 1.5rem; text-align: center;">
+            <p class="stat-label">GLOBAL SCANS</p>
+            <p class="stat-value" style="font-size: 2rem; color: var(--accent-primary);">{{ stats.total_scans }}</p>
+        </div>
+        <div class="glass-panel" style="padding: 1.5rem; text-align: center;">
+            <p class="stat-label">VERIFIED RESEARCHERS</p>
+            <p class="stat-value" style="font-size: 2rem; color: var(--accent-secondary);">{{ stats.active_researchers }}</p>
+        </div>
+        <div class="glass-panel" style="padding: 1.5rem; text-align: center;">
+            <p class="stat-label">AVG CONFIDENCE</p>
+            <p class="stat-value" style="font-size: 2rem; color: #4ade80;">{{ stats.avg_confidence }}%</p>
+        </div>
+    </div>
+
+    <div style="margin-bottom: 5rem;">
+        <a href="/classifier/universal" class="hud-card glass-panel" style="display: block; padding: 4rem; text-decoration: none; border: 1px solid var(--accent-primary); box-shadow: var(--neon-glow); transition: all 0.3s ease;">
+            <div style="display: flex; align-items: center; justify-content: center; gap: 3rem;">
+                <div class="icon-box" style="background: var(--grad-linear); color: white; width: 100px; height: 100px; margin-bottom: 0; box-shadow: var(--neon-glow);">
+                    <i class="fas fa-microchip fa-2x"></i>
+                </div>
+                <div style="text-align: left;">
+                    <span class="hero-badge" style="background: var(--accent-primary); color: var(--bg-dark); margin-bottom: 1rem; font-weight: 800;">ELITE HUB ACCESS</span>
+                    <h2 style="font-size: 2.5rem; margin-bottom: 0.5rem; color: white;">Unified Neural Engine</h2>
+                    <p style="color: var(--text-muted); font-size: 1.1rem;">Multi-species classification with 99.9% biological routing precision.</p>
+                </div>
+                <div style="margin-left: auto;">
+                    <i class="fas fa-chevron-right fa-3x" style="color: var(--accent-primary); opacity: 0.5;"></i>
+                </div>
+            </div>
+        </a>
+    </div>
+
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem; max-width: 1000px; margin: 0 auto;">
+        <!-- Cat Module -->
+        <a href="/classifier/cat" class="glass-panel selector-card" style="border-top: 4px solid var(--accent-primary);">
+            <div class="icon-box" style="background: rgba(99, 102, 241, 0.1); color: var(--accent-primary); width: 60px; height: 60px;">
+                <i class="fas fa-cat fa-lg"></i>
+            </div>
+            <h3 style="margin-bottom: 1rem; font-size: 1.5rem;">Feline Module</h3>
+            <p style="color: var(--text-muted); font-size: 0.95rem; line-height: 1.6;">
+                Neural Analysis Alpha: Specialized in morphological feature extraction for 67+ domestic feline breeds.
+            </p>
+            <div style="margin-top: 2rem; color: var(--accent-primary); font-weight: 700; font-size: 0.8rem; letter-spacing: 1px;">
+                ENTER MODULE <i class="fas fa-arrow-right" style="margin-left: 0.5rem;"></i>
+            </div>
+        </a>
+
+        <!-- Dog Module -->
+        <a href="/classifier/dog" class="glass-panel selector-card" style="border-top: 4px solid var(--accent-secondary);">
+            <div class="icon-box" style="background: rgba(168, 85, 247, 0.1); color: var(--accent-secondary); width: 60px; height: 60px;">
+                <i class="fas fa-dog fa-lg"></i>
+            </div>
+            <h3 style="margin-bottom: 1rem; font-size: 1.5rem;">Canine Module</h3>
+            <p style="color: var(--text-muted); font-size: 0.95rem; line-height: 1.6;">
+                Neural Analysis Beta: Advanced recognition for working, hunting, and toy canine lineages.
+            </p>
+            <div style="margin-top: 2rem; color: var(--accent-secondary); font-weight: 700; font-size: 0.8rem; letter-spacing: 1px;">
+                ENTER MODULE <i class="fas fa-arrow-right" style="margin-left: 0.5rem;"></i>
+            </div>
+        </a>
+
+        <!-- Comparison Module -->
+        <a href="/compare" class="glass-panel selector-card" style="border-top: 4px solid #4ade80;">
+            <div class="icon-box" style="background: rgba(74, 222, 128, 0.1); color: #4ade80; width: 60px; height: 60px;">
+                <i class="fas fa-columns fa-lg"></i>
+            </div>
+            <h3 style="margin-bottom: 1rem; font-size: 1.5rem;">Trait Analytics</h3>
+            <p style="color: var(--text-muted); font-size: 0.95rem; line-height: 1.6;">
+                Side-by-side morphological comparison of biological data and care requirements across the global database.
+            </p>
+            <div style="margin-top: 2rem; color: #4ade80; font-weight: 700; font-size: 0.8rem; letter-spacing: 1px;">
+                COMPARE BREEDS <i class="fas fa-microscope" style="margin-right: 0.5rem;"></i>
+            </div>
+        </a>
+    </div>
+</div>
+{% endblock %}

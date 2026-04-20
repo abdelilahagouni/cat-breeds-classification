@@ -1,0 +1,11 @@
+flask
+flask-sqlalchemy
+flask-login
+torch
+torchvision
+pillow
+numpy
+reportlab
+psycopg2-binary
+gunicorn
+python-dotenv
