@@ -31,3 +31,7 @@ Thumbs.db
 
 # Large Files (should be handled by Git LFS)
 # app/*.pt
+
+# TestSprite
+testsprite_tests/
+

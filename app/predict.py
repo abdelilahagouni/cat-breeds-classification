@@ -1,7 +1,11 @@
 import torch
 import torch.nn.functional as F
 import io
-import cv2
+try:
+    import cv2
+except ImportError:
+    cv2 = None
+
 from PIL import Image
 import torchvision.transforms as transforms
 import numpy as np
@@ -130,6 +134,17 @@ def apply_adversarial_noise(img_bytes):
     Feature #22: Adversarial Data Augmentation (Stress Test)
     Applies Gaussian Noise to evaluate model robustness.
     """
+    if cv2 is None:
+        # Fallback using PIL and numpy
+        image = Image.open(io.BytesIO(img_bytes)).convert('RGB')
+        img_array = np.array(image)
+        noise = np.random.normal(0, 25, img_array.shape).astype(np.uint8)
+        noisy_img_array = np.clip(img_array.astype(np.int16) + noise.astype(np.int16), 0, 255).astype(np.uint8)
+        noisy_image = Image.fromarray(noisy_img_array)
+        output = io.BytesIO()
+        noisy_image.save(output, format='JPEG')
+        return output.getvalue()
+
     nparr = np.frombuffer(img_bytes, np.uint8)
     img = cv2.imdecode(nparr, cv2.IMREAD_COLOR)
     
@@ -145,6 +160,9 @@ def get_biometric_roi(img_bytes):
     Feature #20: Biometric Specimen Targeting
     Uses OpenCV to identify the most 'active' region of the image.
     """
+    if cv2 is None:
+        return {'x': 15, 'y': 15, 'w': 70, 'h': 70} # Default box
+
     try:
         nparr = np.frombuffer(img_bytes, np.uint8)
         img = cv2.imdecode(nparr, cv2.IMREAD_COLOR)

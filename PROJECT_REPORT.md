@@ -27,14 +27,14 @@ Every inference pass triggers a feature extraction layer, retrieving a **512-dim
 
 ### 3.1 Neural Similarity Engine (Feature #21)
 Researchers can now perform **Euclidean Distance Search** across the latent space. By comparing the 512-D vectors of current specimens against historical records, the system retrieves the "Top 3 Biometric Lookalikes," facilitating longitudinal study of breed characteristics.
-![Neural Lookalikes Analysis](file:///C:/Users/abdel/.gemini/antigravity/brain/843e1bfa-f9b6-4d56-8467-94194944e7f6/classifier_results_top_1775497045324.png)
+*(Visualization: Neural Similarity Heatmap)*
 
 ### 3.2 Adversarial Robustness Testing (Feature #22)
 The platform includes an **Adversarial Simulation** module that injects Gaussian Noise into image bitstreams. This allows researchers to stress-test the model's classification stability under sub-optimal environmental conditions.
 
 ### 3.3 Morphological Comparison Hub (Feature #44.1)
 The Bio-Data Laboratory provides side-by-side benchmarking of breeds. For specimens without direct indexed photography, the system utilizes a **Species-Aware Fallback Engine**, rendering Reference Standards (General Feline/Canine) to ensure zero broken assets and a professional UI experience.
-![Morphological Benchmarking](file:///C:/Users/abdel/.gemini/antigravity/brain/843e1bfa-f9b6-4d56-8467-94194944e7f6/final_comparison_cat_dog_1775500905215.png)
+*(Visualization: Breed Comparison Module)*
 
 ---
 

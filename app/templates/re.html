@@ -2,7 +2,7 @@
 
 {% block content %}
 <div class="animate-fade">
-    {% if not batch %}
+    {% if not batch and results %}
         {% set res = results[0] %}
         <div class="result-card">
             <div class="glass-panel" style="padding: 3rem;">
@@ -206,7 +206,7 @@
         });
         </script>
 
-    {% else %}
+    {% elif results %}
         <!-- Batch Results -->
         <h1 style="margin-bottom: 2.5rem;">Batch Neural Analysis Report</h1>
         <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(400px, 1fr)); gap: 2rem;">
@@ -226,6 +226,13 @@
                     </div>
                 </div>
             {% endfor %}
+        </div>
+    {% else %}
+        <div class="glass-panel" style="padding: 4rem; text-align: center;">
+            <i class="fas fa-exclamation-triangle" style="font-size: 3rem; color: #f87171; margin-bottom: 1.5rem;"></i>
+            <h2>No Specimens Detected</h2>
+            <p style="color: var(--text-muted);">The neural scan did not find any valid biological data to analyze. Please ensure you are uploading high-quality images of domestic pets.</p>
+            <a href="{{ url_for('home') }}" class="btn-premium" style="display: inline-block; margin-top: 2rem; text-decoration: none;">Return to Command Center</a>
         </div>
     {% endif %}
 
